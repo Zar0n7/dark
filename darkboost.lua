@@ -110,7 +110,7 @@ local logo = Instance.new("ImageLabel", frame)
 logo.Size = UDim2.fromScale(0.18, 0.25)
 logo.Position = UDim2.fromScale(0.02, 0.05)
 logo.BackgroundTransparency = 1
-logo.Image = "rbxassetid://76950879333047" -- ← ТВОЙ PNG
+logo.Image = "rbxassetid://77614838252994" -- ← ТВОЙ PNG
 logo.ZIndex = 5
 
 -- ================= UI HELPERS =================
