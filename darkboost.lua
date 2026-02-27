@@ -1,13 +1,10 @@
--- ================= SAFE LOAD =================
 if _G.DarkBoostLoaded then return end
 _G.DarkBoostLoaded = true
 
--- ================= SERVICES =================
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local player = Players.LocalPlayer
 
--- ================= SETTINGS =================
 local canBoost = true
 local boostEnabled = true
 local menuVisible = true
@@ -21,7 +18,6 @@ local COOLDOWN_TIME = 1.53
 
 local currentSlot = 1
 
--- ================= BOOST =================
 local function applyPowerfulBoost()
     if not canBoost or not boostEnabled then return end
 
@@ -52,7 +48,6 @@ local function applyPowerfulBoost()
     canBoost = true
 end
 
--- ================= SLOT TRACK =================
 UserInputService.InputBegan:Connect(function(input, gp)
     if gp then return end
     if input.KeyCode == Enum.KeyCode.One then currentSlot = 1
@@ -63,7 +58,6 @@ UserInputService.InputBegan:Connect(function(input, gp)
     end
 end)
 
--- ================= CLICK =================
 UserInputService.InputBegan:Connect(function(input, gp)
     if gp then return end
     if input.UserInputType == Enum.UserInputType.MouseButton1 then
@@ -75,26 +69,23 @@ UserInputService.InputBegan:Connect(function(input, gp)
     end
 end)
 
--- ================= GUI ROOT =================
 local gui = Instance.new("ScreenGui")
 gui.Name = "DarkBoostGui"
 gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
 
--- ================= DEV TEXT (TOP RIGHT) =================
 local devLabel = Instance.new("TextLabel", gui)
 devLabel.AnchorPoint = Vector2.new(1, 0)
 devLabel.Position = UDim2.fromScale(0.995, 0.005)
 devLabel.Size = UDim2.fromScale(0.16, 0.02)
 devLabel.BackgroundTransparency = 1
 devLabel.Text = "dev-god of dark"
-devLabel.TextColor3 = Color3.fromRGB(0, 0, 0) -- чёрный
+devLabel.TextColor3 = Color3.fromRGB(0, 0, 0) 
 devLabel.Font = Enum.Font.GothamMedium
 devLabel.TextScaled = true
 devLabel.TextXAlignment = Enum.TextXAlignment.Right
 devLabel.ZIndex = 9999
 
--- ================= MAIN FRAME =================
 local frame = Instance.new("Frame", gui)
 frame.Size = UDim2.fromScale(0.25, 0.28)
 frame.Position = UDim2.fromScale(0.37, 0.34)
@@ -104,8 +95,6 @@ frame.Active = true
 frame.Draggable = true
 Instance.new("UICorner", frame).CornerRadius = UDim.new(0,12)
 
--- ================= PNG ICON =================
--- 🔥 ЗАМЕНИ AssetID НА СВОЙ PNG
 local logo = Instance.new("ImageLabel", frame)
 logo.Size = UDim2.fromScale(0.18, 0.25)
 logo.Position = UDim2.fromScale(0.02, 0.05)
@@ -113,7 +102,6 @@ logo.BackgroundTransparency = 1
 logo.Image = "rbxassetid://77614838252994" -- ← ТВОЙ PNG
 logo.ZIndex = 5
 
--- ================= UI HELPERS =================
 local function makeButton(text, y)
     local b = Instance.new("TextButton", frame)
     b.Size = UDim2.fromScale(0.9, 0.15)
@@ -127,7 +115,6 @@ local function makeButton(text, y)
     return b
 end
 
--- ================= TITLE =================
 local title = Instance.new("TextLabel", frame)
 title.Size = UDim2.fromScale(1, 0.17)
 title.Position = UDim2.fromScale(0, 0)
@@ -137,7 +124,7 @@ title.Font = Enum.Font.GothamBlack
 title.TextScaled = true
 title.BackgroundTransparency = 1
 
--- ================= BUTTONS =================
+
 local toggle = makeButton("XUI: ON", 0.22)
 toggle.MouseButton1Click:Connect(function()
     boostEnabled = not boostEnabled
@@ -163,7 +150,7 @@ task.spawn(function()
     end
 end)
 
--- ================= PAGEUP TOGGLE =================
+
 UserInputService.InputBegan:Connect(function(input, gp)
     if gp then return end
     if input.KeyCode == Enum.KeyCode.PageUp then
@@ -172,4 +159,4 @@ UserInputService.InputBegan:Connect(function(input, gp)
     end
 end)
 
-print("✅ Dark Boost Loaded | PageUp toggle | dev-god of dark-Frezus")
+print("yougay?")
